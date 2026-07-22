@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#4d0c16" />
+    <meta name="description" content="Create presentation-ready 16:9 church slides with a custom QR code, title, and description." />
+    <meta property="og:title" content="TFH Slide Studio" />
+    <meta property="og:description" content="QR slides, ready for the big screen." />
+    <meta property="og:image" content="og.png" />
+    <title>TFH Slide Studio | QR Slide Generator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="TFH Slide Studio home">
+        <span class="brand-mark" aria-hidden="true">TFH</span>
+        <span><strong>Slide Studio</strong><small>The Father’s House Media</small></span>
+      </a>
+      <span class="format-pill">16:9 • 1920 × 1080</span>
+    </header>
+
+    <main id="top">
+      <section class="intro">
+        <p class="eyebrow">QR SLIDE GENERATOR</p>
+        <h1>Make the screen <em>do more.</em></h1>
+        <p>Create a presentation-ready church slide with one link, one message, and a QR code your congregation can scan from their seats.</p>
+      </section>
+
+      <section class="workspace" aria-label="Slide generator workspace">
+        <form class="editor-card" id="slide-form">
+          <div class="step-heading"><span>01</span><div><h2>Add your content</h2><p>Your preview updates as you type.</p></div></div>
+
+          <label for="link">Link for the QR code</label>
+          <div class="input-shell" id="link-shell"><span aria-hidden="true">↗</span><input id="link" type="url" inputmode="url" value="https://example.com/easter" placeholder="https://yourchurch.org/event" aria-describedby="link-help" /></div>
+          <p id="link-help" class="field-help">This destination is encoded directly into the QR code.</p>
+
+          <div class="label-row"><label for="title">Slide title</label><span id="title-count">14/54</span></div>
+          <input id="title" type="text" maxlength="54" value="EASTER SERVICE" placeholder="EASTER SERVICE" />
+
+          <div class="label-row"><label for="description">Description</label><span id="description-count">55/180</span></div>
+          <textarea id="description" maxlength="180" rows="5" placeholder="Add the key details your audience needs to know.">Join us in-house. Scan to register and save your seat.</textarea>
+
+          <div class="action-row">
+            <button type="button" class="secondary-button" id="example-button">Use an example</button>
+            <button type="submit" class="primary-button" id="download-button"><span>Download PNG</span><span aria-hidden="true">↓</span></button>
+          </div>
+          <p class="render-message" id="render-message" aria-live="polite">Preview ready</p>
+        </form>
+
+        <section class="preview-card" aria-label="Slide preview">
+          <div class="preview-heading">
+            <div class="step-heading"><span>02</span><div><h2>Preview your slide</h2><p>Built for projectors and presentation software.</p></div></div>
+            <span class="live-badge"><i></i> LIVE</span>
+          </div>
+          <div class="canvas-frame"><canvas id="slide-canvas" width="1920" height="1080" aria-label="Live preview of the generated QR slide"></canvas></div>
+          <div class="preview-footer"><span>Full HD PNG</span><span>High-res QR</span><span>Safe margins</span></div>
+        </section>
+      </section>
+    </main>
+
+    <footer><p>Made for Sunday mornings, midweek gatherings, and every moment in between.</p><span>THE FATHER’S HOUSE • MEDIA TEAM</span></footer>
+    <script src="app.js" defer></script>
+  </body>
+</html>
